@@ -28,11 +28,10 @@
 //! ```
 
 use std::char;
-use std::fs::File;
-use std::io::prelude::*;
-use std::path::Path;
 
 use yaml_rust2::{Yaml, YamlLoader};
+
+const NERD_FONTS_YAML: &str = include_str!("../resources/nerd-fonts-generated.yaml");
 
 /// NerdFonts includes nf field which stores the whole nerd fonts Yaml.
 pub struct NerdFonts {
@@ -42,27 +41,10 @@ pub struct NerdFonts {
 impl NerdFonts {
     /// Load nerd fonts.
     pub fn load() -> Yaml {
-        let nf_yaml_path_string = String::from(
-            env!("CARGO_MANIFEST_DIR").to_owned() + "/resources/nerd-fonts-generated.yaml",
-        );
-        let nf_yaml_path = Path::new(&nf_yaml_path_string);
-        let mut nf_yaml_file = match File::open(&nf_yaml_path) {
-            Ok(file) => file,
-            Err(error) => panic!("Couldn't open file {}: {}", nf_yaml_path.display(), error),
-        };
-        let mut nf_yaml_contents = String::new();
-
-        match nf_yaml_file.read_to_string(&mut nf_yaml_contents) {
-            Ok(_) => {}
-            Err(error) => panic!("Couldn't read file {}: {}", nf_yaml_path.display(), error),
-        }
-
-        let nf = YamlLoader::load_from_str(&nf_yaml_contents)
+        YamlLoader::load_from_str(NERD_FONTS_YAML)
             .unwrap()
             .pop()
-            .unwrap();
-
-        nf
+            .unwrap()
     }
 
     /// Get the single font by name.
@@ -88,6 +70,9 @@ mod tests {
         assert_eq!(nf.get("custom-c").unwrap(), '\u{e61e}');
         assert_eq!(nf.get("weather-windy").unwrap(), '\u{e31e}');
         assert_eq!(nf.get("fae-cheese").unwrap(), '\u{e264}');
+        assert_eq!(nf.get("cod-account").unwrap(), '\u{eb99}');
+        assert_eq!(nf.get("md-language_rust").unwrap(), '\u{f1617}');
+        assert_eq!(nf.get("oct-heart").unwrap(), '\u{2665}');
         assert_eq!(nf.get("abc"), None);
     }
 }

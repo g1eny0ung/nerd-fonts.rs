@@ -1,6 +1,11 @@
-echo "Getting nerd-fonts-generated.css ..."
+#!/usr/bin/env bash
+set -euo pipefail
 
-curl -sSL https://raw.githubusercontent.com/ryanoasis/nerd-fonts/master/css/nerd-fonts-generated.css -o resources/nerd-fonts-generated.css
+VERSION="${1:-v3.5.1}"
+
+echo "Getting nerd-fonts-generated.css (${VERSION}) ..."
+
+curl -fsSL "https://raw.githubusercontent.com/ryanoasis/nerd-fonts/${VERSION}/css/nerd-fonts-generated.css" -o resources/nerd-fonts-generated.css
 
 echo "Downloaded."
 
