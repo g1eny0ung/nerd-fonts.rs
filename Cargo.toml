@@ -1,16 +1,22 @@
 [package]
 name = "nerd_fonts"
-version = "0.1.9"
+version = "0.2.0"
 authors = ["Yue Yang <g1enyy0ung@gmail.com>"]
-edition = "2018"
+edition = "2024"
+rust-version = "1.85.0"
 description = "Nerd Fonts in rust."
 documentation = "https://docs.rs/nerd_fonts"
 repository = "https://github.com/g1eny0ung/nerd-fonts.rs"
 readme = "README.md"
 license = "MIT"
+keywords = ["nerd-fonts", "icons", "fonts", "terminal", "unicode"]
+categories = ["command-line-interface", "text-processing"]
 exclude = [
+  ".editorconfig",
+  ".gitattributes",
+  ".github/*",
   ".vscode/*",
-  "bin/*"
+  "bin/*",
 ]
 
 [dependencies]
