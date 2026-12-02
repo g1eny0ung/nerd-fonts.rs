@@ -1,53 +1,97 @@
 # nerd-fonts.rs
 
 [![CI](https://github.com/g1eny0ung/nerd-fonts.rs/actions/workflows/ci.yml/badge.svg)](https://github.com/g1eny0ung/nerd-fonts.rs/actions/workflows/ci.yml)
-![Crates.io](https://img.shields.io/crates/v/nerd_fonts)
+[![Crates.io](https://img.shields.io/crates/v/nerd_fonts.svg)](https://crates.io/crates/nerd_fonts)
+[![Docs.rs](https://docs.rs/nerd_fonts/badge.svg)](https://docs.rs/nerd_fonts)
+[![License: MIT](https://img.shields.io/crates/l/nerd_fonts.svg)](LICENSE)
 
-[Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) (`v3.5.1`) in rust.
+Look up [Nerd Fonts](https://www.nerdfonts.com/) (`v3.5.1`) icons by name in Rust.
 
-## Preinstall
+All glyph mappings are embedded at compile time, so no external files or network access are required at runtime.
 
-[https://github.com/ryanoasis/nerd-fonts#font-installation](https://github.com/ryanoasis/nerd-fonts#font-installation)
+## Prerequisites
 
-## How to use
+To render the returned Unicode characters properly in your terminal or editor, install a patched Nerd Font first. See the [Nerd Fonts installation guide](https://github.com/ryanoasis/nerd-fonts#font-installation).
 
-In your `Cargo.toml`, add:
+## Installation
+
+Add `nerd_fonts` to your project using Cargo:
+
+```sh
+cargo add nerd_fonts
+```
+
+Or add it to your `Cargo.toml`:
 
 ```toml
 [dependencies]
 nerd_fonts = "0.2"
 ```
 
-> **Note**: `0.2` upgrades to Nerd Fonts v3 (`v3.5.1`) and `yaml-rust2`. Some icon names changed in Nerd Fonts v3 (for example, Material Design Icons were renamed from `mdi-*` to `md-*`).
+> **Note**: Requires Rust `1.85.0` or later (Edition 2024).
 
-Use `NerdFonts::load` to load:
+## Usage
+
+Load the embedded icon table with `NerdFonts::load()` and look up glyphs with `get()`:
 
 ```rust
 use nerd_fonts::NerdFonts;
 
-let nf = NerdFonts {
-    nf: NerdFonts::load(),
-};
+fn main() {
+    let nf = NerdFonts {
+        nf: NerdFonts::load(),
+    };
 
-let nf_custom_c = nf.get("custom-c").unwrap(); // '\u{e61e}'
+    let c_icon = nf.get("custom-c").unwrap();            // '\u{e61e}'
+    let rust_icon = nf.get("md-language_rust").unwrap(); // '\u{f1617}'
+    let heart_icon = nf.get("oct-heart").unwrap();       // '\u{2665}'
+
+    println!("{c_icon} {rust_icon} {heart_icon}");
+
+    assert_eq!(nf.get("nonexistent"), None);
+}
 ```
 
-## How to develop
+### Finding Icon Names
+
+Browse available icons on the [Nerd Fonts Cheat Sheet](https://www.nerdfonts.com/cheat-sheet) and strip the leading `nf-` prefix from the class name:
+
+| Cheat Sheet Class Name | Key in `nerd_fonts` |
+| ---------------------- | ------------------- |
+| `nf-custom-c`          | `"custom-c"`        |
+| `nf-md-language_rust`  | `"md-language_rust"`|
+| `nf-cod-account`       | `"cod-account"`     |
+| `nf-oct-heart`         | `"oct-heart"`       |
+
+### Upgrading from `0.1` to `0.2`
+
+- Upgraded glyph mappings to **Nerd Fonts v3** (`v3.5.1`). Some icon names changed in Nerd Fonts v3 (for example, Material Design Icons were renamed from `mdi-*` to `md-*`).
+- Migrated from `yaml-rust` to `yaml-rust2`.
+- Embedded the generated YAML resource at compile time.
+
+## Development
 
 ```sh
-git clone https://github.com/g1eny0ung/nerd-fonts.rs.git && cd nerd-fonts.rs
+git clone https://github.com/g1eny0ung/nerd-fonts.rs.git
+cd nerd-fonts.rs
 
-cd bin/nerd_fonts_css_to_yaml && ./generate-nerd-fonts-yaml.sh
-
-cd ../..
-
+# Run tests
 cargo test
 ```
 
-## How to contribute
+To update the embedded glyph mappings to a newer Nerd Fonts release (defaults to `v3.5.1`):
 
-Pull a request or open an issue to describe your changes or problems.
+```sh
+cd bin/nerd_fonts_css_to_yaml
+./generate-nerd-fonts-yaml.sh [VERSION]
+cd ../..
+cargo test
+```
+
+## Contributing
+
+Contributions are welcome! Feel free to open an issue or submit a pull request.
 
 ## License
 
-MIT @ g1eny0ung
+Licensed under the [MIT License](LICENSE) © [g1eny0ung](https://github.com/g1eny0ung).
