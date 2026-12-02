@@ -1,29 +1,23 @@
-//! [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) in rust.
+//! [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) (v3.5.1) in rust.
 //!
 //! # How to use
-
+//!
 //! In your `Cargo.toml`, add:
-
+//!
 //! ```toml
 //! [dependencies]
-//! nerd_fonts = "0.1"
+//! nerd_fonts = "0.2"
 //! ```
-
-//! Then import it:
-
-//! ```rust
-//! extern crate nerd_fonts;
-//! ```
-
+//!
 //! Use `NerdFonts::load` to load:
-
+//!
 //! ```rust
 //! use nerd_fonts::NerdFonts;
-
+//!
 //! let nf = NerdFonts {
 //!     nf: NerdFonts::load(),
 //! };
-
+//!
 //! let nf_custom_c = nf.get("custom-c").unwrap(); // '\u{e61e}'
 //! ```
 
