@@ -65,8 +65,10 @@ Browse available icons on the [Nerd Fonts Cheat Sheet](https://www.nerdfonts.com
 
 ### Upgrading from `0.1` to `0.2`
 
-- Upgraded glyph mappings to **Nerd Fonts v3** (`v3.5.1`). Some icon names changed in Nerd Fonts v3 (for example, Material Design Icons were renamed from `mdi-*` to `md-*`).
-- Migrated from `yaml-rust` to `yaml-rust2`.
+- Upgraded glyph mappings to **Nerd Fonts v3** (`v3.5.1`). This includes breaking changes to icon names and code points:
+  - 2,216 legacy icon names were removed (for example, Material Design Icons were renamed from `mdi-*` to `md-*`, and `dev-appstore` now returns `None`).
+  - 18 retained icon names changed code points (for example, `fa-youtube` changed from `U+F167` to `U+F16A`).
+- Migrated from `yaml-rust` to `yaml-rust2`. The return type of `NerdFonts::load()` and the public `NerdFonts::nf` field changed from `yaml_rust::Yaml` to `yaml_rust2::Yaml`, so callers referencing the type explicitly need to migrate.
 - Embedded the generated YAML resource at compile time.
 
 ## Development
