@@ -27,14 +27,12 @@
 //! let nf_custom_c = nf.get("custom-c").unwrap(); // '\u{e61e}'
 //! ```
 
-extern crate yaml_rust;
-
 use std::char;
 use std::fs::File;
 use std::io::prelude::*;
 use std::path::Path;
 
-use yaml_rust::{Yaml, YamlLoader};
+use yaml_rust2::{Yaml, YamlLoader};
 
 /// NerdFonts includes nf field which stores the whole nerd fonts Yaml.
 pub struct NerdFonts {
