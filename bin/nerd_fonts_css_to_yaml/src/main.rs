@@ -1,5 +1,3 @@
-extern crate regex;
-
 use std::fs::File;
 use std::io::prelude::*;
 use std::path::Path;
@@ -37,7 +35,7 @@ fn main() {
     for caps in re.captures_iter(&css_contents) {
         match writeln!(
             yaml_file,
-            "{}: {}",
+            "{}: \"{}\"",
             caps.get(1).unwrap().as_str(),
             caps.get(2).unwrap().as_str()
         ) {
