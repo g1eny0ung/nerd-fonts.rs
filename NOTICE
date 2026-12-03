@@ -3,7 +3,7 @@ Third-Party Notices
 This repository and published crate include and derive glyph mapping data from
 Nerd Fonts (https://github.com/ryanoasis/nerd-fonts), specifically:
 
-- Upstream Nerd Fonts metadata/CSS files copied into this repository under
+- Upstream Nerd Fonts glyph metadata files copied into this repository under
   `bin/` (excluded from the published crates.io package).
 - The derived glyph-name-to-codepoint mapping in
   `resources/nerd-fonts-generated.yaml`, which is included in both this
