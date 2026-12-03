@@ -32,7 +32,7 @@ nerd_fonts = "0.2"
 
 ## Usage
 
-Load the embedded icon table with `NerdFonts::load()` and look up glyphs with `get()`:
+Load the embedded icon table (Nerd Fonts `v3.5.1`) with `NerdFonts::load()` and look up glyphs with `get()`:
 
 ```rust
 use nerd_fonts::NerdFonts;
@@ -62,6 +62,8 @@ Browse available icons on the [Nerd Fonts Cheat Sheet](https://www.nerdfonts.com
 | `nf-md-language_rust`  | `"md-language_rust"`|
 | `nf-cod-account`       | `"cod-account"`     |
 | `nf-oct-heart`         | `"oct-heart"`       |
+
+> **Note**: The embedded glyph table and examples above correspond to Nerd Fonts `v3.5.1`. The official Cheat Sheet still displays some deprecated/removed legacy names from earlier releases, which will return `None` here (for example, `mdi-altimeter` was removed and replaced by `md-altimeter`).
 
 ### Upgrading from `0.1` to `0.2`
 
@@ -97,3 +99,5 @@ Contributions are welcome! Feel free to open an issue or submit a pull request.
 ## License
 
 Licensed under the [MIT License](LICENSE) © [g1eny0ung](https://github.com/g1eny0ung).
+
+Glyph mapping data is derived from [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) (Copyright (c) 2014 Ryan L McIntyre, MIT License). See [NOTICE](NOTICE) for full upstream copyright and license details.
