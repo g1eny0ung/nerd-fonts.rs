@@ -1,5 +1,5 @@
 [package]
-name = "nerd_fonts_css_to_yaml"
+name = "nerd_fonts_to_yaml"
 version = "0.1.0"
 authors = ["Yue Yang <g1enyy0ung@gmail.com>"]
 edition = "2024"

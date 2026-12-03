@@ -86,7 +86,7 @@ cargo test
 To update the embedded glyph mappings to a newer Nerd Fonts release (defaults to `v3.5.1`):
 
 ```sh
-cd bin/nerd_fonts_css_to_yaml
+cd bin/nerd_fonts_to_yaml
 ./generate-nerd-fonts-yaml.sh [VERSION]
 cd ../..
 cargo test

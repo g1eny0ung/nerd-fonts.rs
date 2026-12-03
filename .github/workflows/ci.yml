@@ -36,5 +36,5 @@ jobs:
       - name: Run tests
         run: cargo test --verbose
 
-      - name: Check nerd_fonts_css_to_yaml
-        run: cargo check --manifest-path bin/nerd_fonts_css_to_yaml/Cargo.toml --verbose
+      - name: Check nerd_fonts_to_yaml
+        run: cargo check --manifest-path bin/nerd_fonts_to_yaml/Cargo.toml --verbose
