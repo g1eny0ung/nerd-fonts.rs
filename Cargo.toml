@@ -1,6 +1,6 @@
 [package]
 name = "nerd_fonts"
-version = "0.2.1"
+version = "0.2.2"
 authors = ["Yue Yang <g1enyy0ung@gmail.com>"]
 edition = "2024"
 rust-version = "1.85.0"
