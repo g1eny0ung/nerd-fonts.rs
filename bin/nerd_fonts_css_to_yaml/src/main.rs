@@ -1,46 +1,52 @@
+use std::collections::BTreeMap;
 use std::fs::File;
 use std::io::prelude::*;
 use std::path::Path;
 
-use regex::Regex;
+use serde_json::Value;
 
 fn main() {
     println!("Start converting ...");
 
-    let css_path_string =
-        String::from(env!("CARGO_MANIFEST_DIR").to_owned() + "/resources/nerd-fonts-generated.css");
-    let css_path = Path::new(&css_path_string);
-    let mut css_file = match File::open(&css_path) {
+    let json_path_string = format!("{}/resources/glyphnames.json", env!("CARGO_MANIFEST_DIR"));
+    let json_path = Path::new(&json_path_string);
+    let mut json_file = match File::open(json_path) {
         Ok(file) => file,
-        Err(error) => panic!("Couldn't open file {}: {}", css_path.display(), error),
+        Err(error) => panic!("Couldn't open file {}: {}", json_path.display(), error),
     };
-    let mut css_contents = String::new();
+    let mut json_contents = String::new();
 
-    match css_file.read_to_string(&mut css_contents) {
-        Ok(_) => {}
-        Err(error) => panic!("Couldn't read file {}: {}", css_path.display(), error),
+    if let Err(error) = json_file.read_to_string(&mut json_contents) {
+        panic!("Couldn't read file {}: {}", json_path.display(), error);
     }
 
-    let re = Regex::new(r#"nf-(\S+):.+\n.+content.+"\\(.+)""#).unwrap();
-
-    let yaml_path_string = String::from(
-        env!("CARGO_MANIFEST_DIR").to_owned() + "/resources/nerd-fonts-generated.yaml",
-    );
-    let yaml_path = Path::new(&yaml_path_string);
-    let mut yaml_file = match File::create(&yaml_path) {
-        Ok(file) => file,
-        Err(error) => panic!("Couldn't open file {}: {}", css_path.display(), error),
+    let entries: BTreeMap<String, Value> = match serde_json::from_str(&json_contents) {
+        Ok(entries) => entries,
+        Err(error) => panic!("Couldn't parse JSON {}: {}", json_path.display(), error),
     };
 
-    for caps in re.captures_iter(&css_contents) {
-        match writeln!(
-            yaml_file,
-            "{}: \"{}\"",
-            caps.get(1).unwrap().as_str(),
-            caps.get(2).unwrap().as_str()
-        ) {
-            Ok(_) => {}
-            Err(error) => panic!("Couldn't write file {}: {}", yaml_path.display(), error),
+    let yaml_path_string = format!(
+        "{}/resources/nerd-fonts-generated.yaml",
+        env!("CARGO_MANIFEST_DIR")
+    );
+    let yaml_path = Path::new(&yaml_path_string);
+    let mut yaml_file = match File::create(yaml_path) {
+        Ok(file) => file,
+        Err(error) => panic!("Couldn't create file {}: {}", yaml_path.display(), error),
+    };
+
+    for (name, value) in entries {
+        if name == "METADATA" {
+            continue;
+        }
+
+        let code = value
+            .get("code")
+            .and_then(Value::as_str)
+            .unwrap_or_else(|| panic!("Missing string field 'code' for glyph '{name}'"));
+
+        if let Err(error) = writeln!(yaml_file, "{name}: \"{code}\"") {
+            panic!("Couldn't write file {}: {}", yaml_path.display(), error);
         }
     }
 
